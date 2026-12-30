@@ -33,6 +33,7 @@ import 'sources_screen.dart';
 import 'batch_download_screen.dart';
 import 'batch_downloads.dart';
 import 'drama_actions.dart';
+import 'huangguo_web_screen.dart';
 import 'library_updater.dart';
 import 'saved_library.dart';
 import 'media_library.dart';
@@ -1320,6 +1321,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             (Icons.history_rounded, '最近观看'),
                             if (widget.store.canDownload)
                               (Icons.download_rounded, '下载'),
+                            (Icons.public_rounded, '黄果'),
                           ].indexed)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 14),
@@ -1369,6 +1371,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           selectedIcon: Icon(Icons.download_rounded),
                           label: Text('下载'),
                         ),
+                      NavigationRailDestination(
+                        icon: Icon(Icons.public_outlined),
+                        selectedIcon: Icon(Icons.public_rounded),
+                        label: Text('黄果'),
+                      ),
                     ],
                   ),
                   const VerticalDivider(width: 1, thickness: 1),
@@ -1445,6 +1452,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           store: widget.store,
                           embedded: true,
                         ),
+                      // 黄果网页。
+                      const HuangguoWebScreen(),
                     ],
                   ),
                 ),
@@ -1485,6 +1494,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         selectedIcon: Icon(Icons.download_rounded),
                         label: '下载',
                       ),
+                    NavigationDestination(
+                      icon: Icon(Icons.public_outlined),
+                      selectedIcon: Icon(Icons.public_rounded),
+                      label: '黄果',
+                    ),
                   ],
                 ),
         );

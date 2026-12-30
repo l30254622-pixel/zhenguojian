@@ -25,6 +25,7 @@ dependencies:
   window_manager: ^0.5.1
   nsd: 5.0.1
   url_launcher: ^6.3.1
+  webview_flutter: ^4.10.0
 
 dev_dependencies:
   flutter_test:
